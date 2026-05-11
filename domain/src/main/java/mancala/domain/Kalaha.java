@@ -1,0 +1,64 @@
+package nl.sogyo.mancala.domain;
+
+public class Kalaha extends Pit {
+
+    Kalaha(Bowl rootbowl, Player owner) {
+        this(rootbowl, owner, new int[]{4,4,4,4,4,4,0,4,4,4,4,4,4,0});
+    }
+
+    Kalaha(Bowl rootbowl, Player owner, int[] customBoard) {
+        super(owner);
+
+        this.amount = owner.equals(rootbowl.owner) ? customBoard[6] : customBoard[13];
+        if (owner == rootbowl.owner) {
+            this.neighbour = new Bowl(7, rootbowl, this.owner.getOpponent(), customBoard); }
+        else {
+            this.neighbour = rootbowl;
+        }
+    }
+
+    void pass(int stones) {
+        if (this.owner.getHasTurn()) {
+
+            this.addStone();
+
+            if (stones > 1) {
+                neighbour.pass(stones - 1);
+            }
+        } else {
+            neighbour.pass(stones);
+        }
+    }
+
+    boolean checkGameIsOver(Kalaha checkStarter) {
+        if (this.equals(checkStarter)) {
+            return true;
+        } else {
+            return this.neighbour.checkGameIsOver(checkStarter);
+        }
+    }
+
+    void cleanUp(int stones, Pit cleanStarter) {
+        this.addStones(stones);
+
+        if(!this.equals(cleanStarter)) {
+            neighbour.cleanUp(0, cleanStarter);
+        }
+    }
+
+    @Override
+    protected void addStone() {
+        amount++;
+        this.owner.receiveScore(this.amount);
+    }
+
+    public void addStones(int stones) {
+        this.amount += stones;
+        this.owner.receiveScore(this.amount);
+    }
+
+    @Override
+    Pit getOppositePit() {
+        return this;
+    }
+}
