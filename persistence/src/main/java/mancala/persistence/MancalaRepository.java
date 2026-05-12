@@ -7,6 +7,10 @@ import java.util.HashMap;
 public class MancalaRepository implements IMancalaRepository{
     HashMap<String, IMancala> repository;
 
+    public MancalaRepository() {
+        this.repository = new HashMap<>();
+    }
+
     @Override
     public void save(String key, IMancala game) {
         repository.put(key, game);

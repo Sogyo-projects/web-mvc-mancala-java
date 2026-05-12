@@ -9,13 +9,16 @@ import jakarta.ws.rs.core.*;
 import mancala.api.models.*;
 import mancala.domain.IMancala;
 import mancala.domain.IMancalaFactory;
+import mancala.domain.exceptions.BowlIsEmptyException;
+import mancala.domain.exceptions.BowlNotOwnedException;
+import mancala.domain.exceptions.InvalidPitNumberException;
 import mancala.persistence.IMancalaRepository;
 
 @Path("/mancala/api")
 public class MancalaController {
 
-    private IMancalaFactory factory;
-    private IMancalaRepository repository;
+    private final IMancalaFactory factory;
+    private final IMancalaRepository repository;
 
     public MancalaController(IMancalaFactory factory, IMancalaRepository repository) {
         this.factory = factory;
@@ -53,7 +56,7 @@ public class MancalaController {
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public Response play(@Context HttpServletRequest request, PlayInputDTO body) {
+    public Response play(@Context HttpServletRequest request, PlayInputDTO body) throws BowlIsEmptyException, BowlNotOwnedException, InvalidPitNumberException {
         // Retrieve HTTP session.
         HttpSession session = request.getSession(false);
 

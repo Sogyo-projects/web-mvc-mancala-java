@@ -1,5 +1,7 @@
 package mancala.api;
 
+import mancala.domain.MancalaFactory;
+import mancala.persistence.MancalaRepository;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.servlet.ServletContextHandler;
 import org.eclipse.jetty.servlet.ServletHolder;
@@ -14,7 +16,7 @@ public class App {
     private static final int PORT = 8080;
 
     public static void main(String[] args) throws Exception {
-        Server server = createServer(PORT);
+        Server server = createServer();
         server.start();
 
         System.out.println("Started server.");
@@ -24,8 +26,8 @@ public class App {
         server.join();
     }
 
-    private static Server createServer(int port) {
-        var server = new Server(port);
+    private static Server createServer() {
+        var server = new Server(App.PORT);
 
         ServletContextHandler context = createStatefulContext(server);
         registerServlets(context);
@@ -51,8 +53,8 @@ public class App {
 
     private static ResourceConfig createResources() {
         // Create the dependencies we want to inject
-        IMancalaFactory factory = null; // TODO: get implementation from domain
-        IMancalaRepository repository = null; // TODO: get implementation from persistence
+        IMancalaFactory factory = new MancalaFactory();
+        IMancalaRepository repository = new MancalaRepository();
         // Create the MancalaController and inject the dependencies
         MancalaController mancalaController = new MancalaController(factory, repository);
         // Register our MancalaController

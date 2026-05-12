@@ -1,10 +1,16 @@
 package mancala.api.controllers;
 
+import mancala.domain.exceptions.BowlIsEmptyException;
+import mancala.domain.exceptions.BowlNotOwnedException;
+import mancala.domain.exceptions.InvalidPitNumberException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+
+import mancala.domain.*;
+import mancala.persistence.*;
 
 import jakarta.servlet.http.*;
 import jakarta.ws.rs.core.*;
@@ -19,7 +25,7 @@ public class MancalaControllerTest {
     private String gameId;
 
     @BeforeEach
-    private void setUp() {
+    public void setUp() {
         createMockSession();
         createController();
     }
@@ -72,17 +78,17 @@ public class MancalaControllerTest {
     }
 
     @Test
-    public void playingABowlIsAllowed() {
+    public void playingABowlIsAllowed() throws BowlIsEmptyException, BowlNotOwnedException, InvalidPitNumberException {
         executeStartRequest();
-        var response = executePlayRequest(0);
+        var response = executePlayRequest(1);
 
         assertEquals(200, response.getStatus());
     }
 
     @Test
-    public void playingABowlYieldsAnUpdatedGameState() {
+    public void playingABowlYieldsAnUpdatedGameState() throws BowlIsEmptyException, BowlNotOwnedException, InvalidPitNumberException {
         executeStartRequest();
-        var response = executePlayRequest(0);
+        var response = executePlayRequest(1);
         var responseBody = (MancalaDTO) response.getEntity();
         var player1Pits = responseBody.getPlayers()[0].getPits();
 
@@ -95,17 +101,17 @@ public class MancalaControllerTest {
     }
 
     @Test
-    public void doingMultipleMovesIsAllowed() {
+    public void doingMultipleMovesIsAllowed() throws BowlIsEmptyException, BowlNotOwnedException, InvalidPitNumberException {
         executeStartRequest();
-        executePlayRequest(0);
-        var response = executePlayRequest(7);
+        executePlayRequest(1);
+        var response = executePlayRequest(6);
 
         assertEquals(200, response.getStatus());
     }
 
     private void createController() {
-        IMancalaFactory factory = null; // TODO: get implementation from domain
-        IMancalaRepository repository = null; // TODO: get implementation from persistence
+        IMancalaFactory factory = new MancalaFactory();
+        IMancalaRepository repository = new MancalaRepository();
         controller = new MancalaController(factory, repository);
     }
 
@@ -126,7 +132,7 @@ public class MancalaControllerTest {
         return controller.start(request, startInput("Mario", "Luigi"));
     }
 
-    private Response executePlayRequest(int indexToPlay) {
+    private Response executePlayRequest(int indexToPlay) throws BowlIsEmptyException, BowlNotOwnedException, InvalidPitNumberException {
         var request = mock(HttpServletRequest.class);
         when(request.getSession(any(Boolean.class))).thenReturn(session);
         return controller.play(request, playInput(indexToPlay));
