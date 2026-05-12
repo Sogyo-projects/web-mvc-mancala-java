@@ -1,4 +1,4 @@
-package nl.sogyo.mancala.domain;
+package mancala.domain;
 
 public abstract class Pit {
     final Player owner;

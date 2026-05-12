@@ -1,10 +1,10 @@
-package nl.sogyo.mancala.domain;
+package mancala.domain;
 
-import nl.sogyo.mancala.domain.exceptions.BowlIsEmptyException;
-import nl.sogyo.mancala.domain.exceptions.BowlNotOwnedException;
-import nl.sogyo.mancala.domain.exceptions.InvalidPitNumberException;
+import mancala.domain.exceptions.BowlIsEmptyException;
+import mancala.domain.exceptions.BowlNotOwnedException;
+import mancala.domain.exceptions.InvalidPitNumberException;
 
-public class Mancala {
+public class Mancala implements IMancala{
     Bowl rootbowl;
 
     public Mancala() {
@@ -70,5 +70,40 @@ public class Mancala {
                 rootbowl.getNeighbour(12).getAmount(),
                 rootbowl.getNeighbour(13).getAmount()
         };
+    }
+
+    @Override
+    public String getNameOfPlayerOne() {
+        return "";
+    }
+
+    @Override
+    public String getNameOfPlayerTwo() {
+        return "";
+    }
+
+    @Override
+    public boolean isPlayersTurn(String name) {
+        return false;
+    }
+
+    @Override
+    public void playPit(int index) {
+
+    }
+
+    @Override
+    public int getStonesForPit(int index) {
+        return 0;
+    }
+
+    @Override
+    public boolean isEndOfGame() {
+        return false;
+    }
+
+    @Override
+    public Winner getWinner() {
+        return null;
     }
 }

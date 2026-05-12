@@ -1,4 +1,4 @@
-package nl.sogyo.mancala.domain.exceptions;
+package mancala.domain.exceptions;
 
 public class BowlNotOwnedException extends Exception{
     public BowlNotOwnedException(String message) {

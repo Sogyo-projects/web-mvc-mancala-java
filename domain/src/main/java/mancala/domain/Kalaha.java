@@ -1,4 +1,4 @@
-package nl.sogyo.mancala.domain;
+package mancala.domain;
 
 public class Kalaha extends Pit {
 

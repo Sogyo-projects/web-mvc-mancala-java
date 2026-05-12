@@ -1,7 +1,7 @@
-package nl.sogyo.mancala.domain;
+package mancala.domain;
 
-import nl.sogyo.mancala.domain.exceptions.BowlIsEmptyException;
-import nl.sogyo.mancala.domain.exceptions.BowlNotOwnedException;
+import mancala.domain.exceptions.BowlIsEmptyException;
+import mancala.domain.exceptions.BowlNotOwnedException;
 
 public class Bowl extends Pit {
 

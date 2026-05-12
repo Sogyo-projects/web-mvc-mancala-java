@@ -1,4 +1,4 @@
-package nl.sogyo.mancala.domain;
+package mancala.domain;
 
 public class Player {
     private final Player opponent;
