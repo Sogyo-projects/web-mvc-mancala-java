@@ -36,7 +36,7 @@ public class Mancala implements IMancala{
 
         rootbowl.play(count);
 
-        if (this.checkGameIsOver()) {
+        if (this.isEndOfGame()) {
             this.cleanUp();
         }
     }
