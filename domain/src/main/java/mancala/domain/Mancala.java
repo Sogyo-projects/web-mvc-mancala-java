@@ -6,16 +6,24 @@ import mancala.domain.exceptions.InvalidPitNumberException;
 
 public class Mancala implements IMancala{
     Bowl rootbowl;
+    String[] playerNames;
+    int[] customBoard;
 
+    ///// Constructors /////
     public Mancala() {
-        this(new int[]{4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0});
+        this(new String[]{"One", "Two"}, new int[]{4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0});
+    }
+    public Mancala(String[] playerNames) {
+        this(playerNames, new int[]{4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0});
+    }
+    public Mancala(String[] playerNames, int[] customBoard) {
+        this.customBoard = customBoard;
+        this.playerNames = playerNames;
+        rootbowl = new Bowl(playerNames, customBoard);
     }
 
-    public Mancala(int[] customBoard) {
-        rootbowl = new Bowl(customBoard);
-    }
-
-    public void play(int count) throws BowlIsEmptyException, BowlNotOwnedException, InvalidPitNumberException {
+    @Override
+    public void playPit(int count) throws BowlIsEmptyException, BowlNotOwnedException, InvalidPitNumberException {
         if (!(count > 0 && count < 7)) {
             throw new InvalidPitNumberException("Invalid pit number. Provide a number between 1 and 6.");
         }
@@ -33,7 +41,8 @@ public class Mancala implements IMancala{
         }
     }
 
-    public boolean checkGameIsOver() {
+    @Override
+    public boolean isEndOfGame() {
         return rootbowl.checkGameIsOver();
     }
 
@@ -42,7 +51,7 @@ public class Mancala implements IMancala{
     }
 
     public void reset() {
-        rootbowl = new Bowl();
+        rootbowl = new Bowl(playerNames, customBoard);
     }
 
     public int getActivePlayer() {
@@ -51,6 +60,25 @@ public class Mancala implements IMancala{
 
     public int[] getScores() {
         return new int[]{getBoardState()[6], getBoardState()[13]};
+    }
+
+    @Override
+    public Winner getWinner() {
+        if (getBoardState()[6] + getBoardState()[13] == 48) {
+            if (getBoardState()[6] == getBoardState()[13]) {
+                return Winner.DRAW;
+            } else {
+                return getBoardState()[6] > getBoardState()[13] ?
+                        Winner.PLAYER_1 : Winner.PLAYER_2;
+            }
+        } else {
+            return Winner.NO_ONE;
+        }
+    }
+
+    @Override
+    public int getStonesForPit(int index) {
+        return rootbowl.getNeighbour(index).getAmount();
     }
 
     public int[] getBoardState() {
@@ -74,36 +102,17 @@ public class Mancala implements IMancala{
 
     @Override
     public String getNameOfPlayerOne() {
-        return "";
+        return playerNames[0];
     }
 
     @Override
     public String getNameOfPlayerTwo() {
-        return "";
+        return playerNames[1];
     }
 
     @Override
     public boolean isPlayersTurn(String name) {
-        return false;
-    }
-
-    @Override
-    public void playPit(int index) {
-
-    }
-
-    @Override
-    public int getStonesForPit(int index) {
-        return 0;
-    }
-
-    @Override
-    public boolean isEndOfGame() {
-        return false;
-    }
-
-    @Override
-    public Winner getWinner() {
-        return null;
+        return rootbowl.owner.name.equals(name) ?
+                rootbowl.owner.getHasTurn() : rootbowl.owner.getOpponent().getHasTurn();
     }
 }

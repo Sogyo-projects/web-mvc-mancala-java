@@ -4,14 +4,18 @@ public class Player {
     private final Player opponent;
     private boolean hasTurn;
     private int score;
+    String name;
 
-    Player() {
-        this.opponent = new Player(this);
+    Player(String[] playerNames) {
+        this.opponent = new Player(playerNames, this);
         this.hasTurn = true;
+        this.name = playerNames[0];
     }
 
-    Player(Player opponent) {
+    Player(String[] playerNames, Player opponent)
+    {
         this.opponent = opponent;
+        this.name = playerNames[1];
     }
 
     protected void switchTurn() {

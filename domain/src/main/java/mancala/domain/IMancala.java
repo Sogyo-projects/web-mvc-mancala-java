@@ -1,5 +1,9 @@
 package mancala.domain;
 
+import mancala.domain.exceptions.BowlIsEmptyException;
+import mancala.domain.exceptions.BowlNotOwnedException;
+import mancala.domain.exceptions.InvalidPitNumberException;
+
 public interface IMancala {
 
     public enum Winner {
@@ -41,7 +45,7 @@ public interface IMancala {
      * 
      * @param index Index of the recess to be played.
      */
-    void playPit(int index);
+    void playPit(int index) throws BowlIsEmptyException, BowlNotOwnedException, InvalidPitNumberException;
 
     /**
      * Method for returning the amount of stones in de specified pit. Index is as

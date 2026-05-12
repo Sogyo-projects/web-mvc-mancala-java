@@ -5,12 +5,12 @@ import mancala.domain.exceptions.BowlNotOwnedException;
 
 public class Bowl extends Pit {
 
-    public Bowl() {
-        this(new int[]{4,4,4,4,4,4,0,4,4,4,4,4,4,0});           // delegate to other custom arg constructor
+    public Bowl(String[] playerNames) {
+        this(playerNames, new int[]{4,4,4,4,4,4,0,4,4,4,4,4,4,0});           // delegate to other custom arg constructor
     }
 
-    public Bowl(int[] customBoard) {
-        super(new Player());
+    public Bowl(String[] playerNames, int[] customBoard) {
+        super(new Player(playerNames));
 
         this.neighbour = new Bowl(6, this, this.owner, customBoard);
         this.amount = customBoard[0];
